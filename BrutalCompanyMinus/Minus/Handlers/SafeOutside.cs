@@ -15,7 +15,7 @@ namespace BrutalCompanyMinus.Minus.Handlers
         [HarmonyPatch(typeof(RoundManager), "AssignRandomEnemyToVent")]
         private static void OnAssignRandomEnemyToVent(ref RoundManager __instance)
         {
-            if (!Events.SafeOutside.Active) return;
+            if (!Events.SafeOutside.Instance.Active) return;
             __instance.currentMaxOutsidePower = 0;
         }
 
@@ -23,7 +23,7 @@ namespace BrutalCompanyMinus.Minus.Handlers
         [HarmonyPatch(typeof(EnemyAI), "Start")]
         private static void OnEnemyAIStart(ref EnemyAI __instance)
         {
-            if(!Events.SafeOutside.Active) return;
+            if(!Events.SafeOutside.Instance.Active) return;
 
             GameObject terrainMap = Manager.terrainObject;
 
