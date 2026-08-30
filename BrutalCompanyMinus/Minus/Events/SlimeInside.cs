@@ -20,8 +20,6 @@ namespace BrutalCompanyMinus.Minus.Events
 
         public static SlimeInside Instance;
 
-        public static bool Active = false;
-
         public static float SlippinessValue;
 
         public override void Initalize()
@@ -40,7 +38,7 @@ namespace BrutalCompanyMinus.Minus.Events
 
         public override void Execute()
         {
-            Net.Instance.SetSlimeServerRpc(true);
+            Net.Instance.SetEventActiveServerRPC(Name(), true);
             
             GameObject SlimeInsideObj = new GameObject("SlimeInsideObj");
 
@@ -53,6 +51,12 @@ namespace BrutalCompanyMinus.Minus.Events
 
         public override void OnShipLeave()
         {
+            foreach (var player in StartOfRound.Instance.allPlayerScripts)
+            {
+                if (player == null) continue;
+                player.slipperyFloor = 0f;
+            }
+
             // Reset the Active state
             Active = false;
         }
@@ -70,7 +74,7 @@ namespace BrutalCompanyMinus.Minus.Events
         [HarmonyPatch(typeof(PlayerControllerB), nameof(PlayerControllerB.Update))]
         public static void Update(PlayerControllerB __instance)
         {
-            if (SlimeInside.Active == false) return;
+            if (SlimeInside.Instance.Active == false) return;
 
             if (__instance == null) return;
 
