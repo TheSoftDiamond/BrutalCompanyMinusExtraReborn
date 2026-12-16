@@ -37,12 +37,12 @@ namespace BrutalCompanyMinus.Minus.Events
             EventsToRemove = new List<string>() { nameof(SID) };
         }
 
-        public override bool AddEventIfOnly() => Compatibility.takeyGokuPresent & Compatibility.takeyGokuEssentialPresent & Compatibility.officialExternalModulePresent;
+        public override bool AddEventIfOnly() => Compatibility.takeyGokuPresent & Compatibility.takeyGokuEssentialPresent;
 
 
         public override void Execute()
         {
-            if (Compatibility.takeyPlushPresent & Compatibility.takeyGokuEssentialPresent & Compatibility.officialExternalModulePresent) return;
+            if (Compatibility.takeyPlushPresent & Compatibility.takeyGokuEssentialPresent) return;
             com.github.zehsteam.TakeyGokuBracken.Api.ForceTakeyGokuBrackenSpawns = true;
             com.github.zehsteam.TakeyGokuBracken.Api.ForceTakeyGokuBrackenMaxSpawnCount = 25;
                 ExecuteAllMonsterEvents();
