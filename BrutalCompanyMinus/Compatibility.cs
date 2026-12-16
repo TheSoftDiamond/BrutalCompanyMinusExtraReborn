@@ -36,14 +36,12 @@ namespace BrutalCompanyMinus
             toilheadPresent = false,
             goldScrapPresent = false,
             cullFactoryPresent = false,
-            NonShippingAuthorisationPresent = false,
             moonsweptPresent = false,
             shockwaveDronesPresent = false,
             zombiesPlushPresent = false,
             takeyGokuPresent = false,
             takeyGokuEssentialPresent = false,
             crowdControlPresent = false,
-            officialExternalModulePresent = false,
             facelessStalekerPresent = false,
             gokuBrackenPresent = false,
             moaiEnemyPresent = false,
@@ -58,8 +56,6 @@ namespace BrutalCompanyMinus
             SuperEclipsePresent = false,
             SkullEnemyPresent = false,
             ManStalkerPresent = false,
-            PlaytimePresent = false,
-            CrittersPresent = false,
             FacilityMeltdownPresent = false,
             NeedyCatsPresent = false,
             furniturePackPresent = false,
@@ -228,10 +224,8 @@ namespace BrutalCompanyMinus
             moonsweptPresent = IsModPresent("MoonsweptTeam.Moonswept", "Cleaner and MobileTurrets events will now occur");
             shockwaveDronesPresent = IsModPresent("droneenemy", "Shockwave Drones event will now occur");
             facelessStalekerPresent = IsModPresent("sparble.slendermanmod", "SlenderMan event will now occur");
-            NonShippingAuthorisationPresent = IsModPresent("NonShippingAuthorisation", "Authorisation accepted"); 
             takeyGokuPresent = IsModPresent("com.github.zehsteam.TakeyGokuBracken", "Takey Goku dettected");
             takeyGokuEssentialPresent = IsModPresent("Vulf.GokuBracken", "GokuBracken detected, proceeding with TakeyGoku check");
-            officialExternalModulePresent = IsModPresent("BCME-ExternalModule", "ExternalModule dettected...");
             crowdControlPresent = IsModPresent("WarpWorld.CrowdControl", "Warning! CrowdControl dettected, shutting down incompatible events");
             moaiEnemyPresent = IsModPresent("MoaiEnemy", "Moai Enemies were detected");
             BaldiPresent = IsModPresent("com.riskivr.BaldiEnemy", "Baldi Mod Detected");
@@ -243,8 +237,6 @@ namespace BrutalCompanyMinus
             SuperEclipsePresent = IsModPresent("Millie.SuperEclipse", "Super Eclipse Detected");
             ManStalkerPresent = IsModPresent("menstalker_yaboiduckisnickerbar", "Man Stalker Detected");
             SkullEnemyPresent = IsModPresent("SkullEnemy", "Skull Enemy Detected");
-            PlaytimePresent = IsModPresent("Nuclear_Fox.LethalPlaytime", "Lethal Playtime Detected");
-            CrittersPresent = IsModPresent("Nuclear_Fox.SmilingCritters", "Critters Present");
             NeedyCatsPresent = IsModPresent("Jordo.NeedyCats", "Needy Cats Detected");
             ShipInventoryPresent = IsModPresent("org.lethalcompanymodding.shipinventoryupdated", "Ship Inventory Detected. Including in inventory checks");
             HotBarPlusPresent = IsModPresent("FlipMods.HotbarPlus", "HotBarPlus Detected.");
