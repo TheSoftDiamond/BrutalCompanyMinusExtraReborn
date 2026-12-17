@@ -32,7 +32,7 @@ namespace BrutalCompanyMinus
     {
         public const string GUID = "SoftDiamond.BrutalCompanyMinusExtraReborn";
         public const string NAME = "BrutalCompanyMinusExtraReborn";
-        public const string VERSION = "2.2.3";
+        public const string VERSION = "2.2.4";
 
         internal static Plugin Instance { get; private set; }
 

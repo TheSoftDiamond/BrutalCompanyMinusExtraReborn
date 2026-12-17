@@ -16,7 +16,7 @@ namespace BrutalCompanyMinus
         internal static AudioClip[] yippeeNewSFX = null;
 
         internal static bool
-            lethalEscapePresent = false,
+            //lethalEscapePresent = false,
             lethalThingsPresent = false,
             diversityPresent = false,
             scopophobiaPresent = false,
@@ -205,7 +205,7 @@ namespace BrutalCompanyMinus
                 Minus.Handlers.Modded.CustomWeather.RegisterWeathers();
             }
 
-            lethalEscapePresent = IsModPresent("xCeezy.LethalEscape", "Will prevent SafeOutside event from occuring.") || IsModPresent("AudioKnight.StarlancerEnemyEscape", "Will prevent SafeOutside event from occuring");
+            //lethalEscapePresent = IsModPresent("xCeezy.LethalEscape", "Will prevent SafeOutside event from occuring.") || IsModPresent("AudioKnight.StarlancerEnemyEscape", "Will prevent SafeOutside event from occuring");
             lethalThingsPresent = IsModPresent("evaisa.lethalthings", "Roomba and TeleporterTraps event will now occur.");
             diversityPresent = IsModPresent("Chaos.Diversity", "Walker event will now occur.");
             scopophobiaPresent = IsModPresent("Scopophobia", "Shy Guy and NoShyGuy event will now occur.");

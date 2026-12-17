@@ -26,7 +26,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.VeryGood;
         }
 
-        public override bool AddEventIfOnly() => !Compatibility.lethalEscapePresent;
+        //public override bool AddEventIfOnly() => !Compatibility.lethalEscapePresent;
 
         public override void Execute()
         {

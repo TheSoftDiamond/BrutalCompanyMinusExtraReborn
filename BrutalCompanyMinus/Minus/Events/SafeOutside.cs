@@ -27,12 +27,13 @@ namespace BrutalCompanyMinus.Minus.Events
             isBetaEvent = true;
         }
 
-        public override bool AddEventIfOnly() => !Compatibility.lethalEscapePresent;
+        //public override bool AddEventIfOnly() => !Compatibility.lethalEscapePresent;
 
         public override void Execute()
         {
             Net.Instance.SetEventActiveServerRPC(Name(), true);
             Manager.RemoveSpawn(Assets.EnemyName.Masked);
+            Manager.RemoveSpawn(Assets.EnemyName.OldBird);
         }
 
         public override void OnShipLeave() => Active = false;

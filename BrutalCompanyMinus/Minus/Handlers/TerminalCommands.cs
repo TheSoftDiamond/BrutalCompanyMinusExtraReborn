@@ -371,7 +371,7 @@ namespace BrutalCompanyMinus.Minus.Handlers
                 command = "MRANDOMWEIGHT",
                 tag = "SERVER",
                 shortinfo = "Displays details about your run.",
-                info = "MRANDOM\n   Will display data about the randomizer and your current run.",
+                info = "MRANDOMWEIGHT\n   Will display data about the weights of events, as set by randomizer.",
                 execute = new Action<string[]>((arguments) =>
                 {
                     if (Configuration.EnableRandomizer.Value)
