@@ -27,6 +27,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#008000";
             Type = EventType.Good;
 
+
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
             EventsToRemove = new List<string>() { nameof(FacilityGhost) };
         }
 

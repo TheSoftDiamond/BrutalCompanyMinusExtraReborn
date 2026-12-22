@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FF0000";
             Type = EventType.Bad;
             Aliases = new List<string>() { "Spider" };
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(Trees), nameof(LeaflessTrees) };
             EventsToSpawnWith = new List<string>() { nameof(LeaflessBrownTrees) };

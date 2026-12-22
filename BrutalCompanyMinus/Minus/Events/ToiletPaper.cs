@@ -24,6 +24,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#e84343";
             Type = EventType.Neutral;
 
+            Category = EventCategories.Scrap | EventCategories.Vanilla;
+
             scrapTransmutationEvent = new ScrapTransmutationEvent(
                 new Scale(0.5f, 0.008f, 0.5f, 0.9f),
                 new SpawnableItemWithRarity(Assets.GetItem("ToiletPaperRolls"), 95)

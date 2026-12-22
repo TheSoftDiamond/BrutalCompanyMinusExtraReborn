@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#800000";
             Type = EventType.VeryBad;
             Aliases = new List<string>() { "ToilSlayers" };
+            Category = EventCategories.Modded | EventCategories.Enemy;
 
             EventsToRemove = new List<string>() { nameof(Coilhead), nameof(AntiCoilhead), nameof(ToilHead), nameof(MantiToilSlayer), nameof(NoToilSlayer), nameof(NoMantitoil), nameof(NoSlayers), nameof(AllSlayers) };
 

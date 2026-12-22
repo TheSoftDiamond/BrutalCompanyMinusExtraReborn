@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "You feel outnumbered", "Keep the doors closed.", "Hear their calls, see their shadows cover the land.", "Why are they also inside??" };
             ColorHex = "#800000";
             Type = EventType.VeryBad;
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
 
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 Assets.EnemyName.BaboonHawk,

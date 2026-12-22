@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#008000";
             Type = EventType.Remove;
             Aliases = new List<string>() { "NoLandmine" };
+            Category = EventCategories.Hazard | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(Landmines), nameof(OutsideLandmines), nameof(Warzone), nameof(GrabbableLandmines), nameof(Hell), nameof(Roomba) };
         }

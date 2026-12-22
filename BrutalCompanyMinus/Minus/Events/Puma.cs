@@ -24,6 +24,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Kitties", "They exist for hunting you..", "Puma.. and we don't mean the brand." };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
             MoonMode = true;
             Whitelist = new List<string>() { "Vow", "March" };
             isBetaEvent = true;

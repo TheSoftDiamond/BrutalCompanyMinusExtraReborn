@@ -24,6 +24,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "No iron maidens", "No lockers", "Your chances of surviving has slightly increased." };
             ColorHex = "#008000";
             Type = EventType.Remove;
+            Category = EventCategories.Modded | EventCategories.Enemy;
             Aliases = new List<string>() { "NoLocker" };
         }
 

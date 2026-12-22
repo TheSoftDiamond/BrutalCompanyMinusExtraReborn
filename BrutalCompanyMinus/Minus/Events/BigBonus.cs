@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Corporate is very pleased", "The company has sent you a stimulus check", "Yippeeee" };
             ColorHex = "#00FF00";
             Type = EventType.VeryGood;
+            Category = EventCategories.Economy | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(Bonus) };
 

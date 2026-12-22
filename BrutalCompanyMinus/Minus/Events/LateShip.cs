@@ -18,6 +18,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "The ship has arrived a little late.", "Warp drive failed!", "Behind schedule." };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(VeryEarlyShip), nameof(EarlyShip), nameof(VeryLateShip), nameof(Hell), nameof(MajoraMoon) };
 

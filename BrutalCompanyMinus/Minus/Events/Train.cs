@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "I like trains", "Looks like train factory" };
             ColorHex = "#FFFFFF";
             Type = EventType.Neutral;
+            Category = EventCategories.Scrap | EventCategories.Vanilla;
             Aliases = new List<string>() { "Trains" };
 
             scrapTransmutationEvent = new ScrapTransmutationEvent(

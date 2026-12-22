@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#800000";
             Type = EventType.VeryBad;
             Aliases = new List<string>() { "Worm" };
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(SnareFleas) };
 

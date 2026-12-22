@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Object Class: Euclid", "All personnel, proceed with caution.", "Look at it, I dare you..." };
             ColorHex = "#800000";
             Type = EventType.VeryBad;
+            Category = EventCategories.Modded | EventCategories.Enemy;
 
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 "ShyGuyDef",

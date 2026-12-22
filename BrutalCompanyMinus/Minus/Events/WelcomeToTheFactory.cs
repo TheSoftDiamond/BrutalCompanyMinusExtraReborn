@@ -24,6 +24,8 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Bad;
             Aliases = new List<string>() { "Factory" };
 
+            Category = EventCategories.Scrap | EventCategories.Vanilla;
+
             EventsToSpawnWith = new List<string>() { nameof(HeavyRain) };
 
             EventsToRemove = new List<string>() { nameof(SID), nameof(RealityShift) };

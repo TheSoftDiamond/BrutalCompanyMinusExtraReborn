@@ -21,6 +21,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Weight = 3; //7
             Descriptions = new List<string>() { "Lighting system: OFFLINE", "The lights are busted!" };
             ColorHex = "#FF0000";
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
             Type = EventType.Bad;
         }
 

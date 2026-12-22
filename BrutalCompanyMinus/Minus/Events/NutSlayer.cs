@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#280000";
             Type = EventType.VeryBad;
             Aliases = new List<string>() { "Nutslayers" };
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
 
             EventsToSpawnWith = new List<string>() { nameof(Gloomy), nameof(Thumpers), nameof(Spiders), nameof(Masked) };
             EventsToRemove = new List<string>() { nameof(HeavyRain), nameof(Raining) };

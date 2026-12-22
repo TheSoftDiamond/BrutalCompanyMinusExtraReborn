@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "It's very slow..", "Looks pretty innocent", "A moving thermonuclear bomb" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Modded | EventCategories.Enemy;
 
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 "ImmortalSnail.EnemyType",

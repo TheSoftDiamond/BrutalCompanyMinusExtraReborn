@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FF0000";
             Type = EventType.Bad;
             Aliases = new List<string>() { "StrongerEnemies" };
+            Category = EventCategories.Enemy | EventCategories.Gimmick | EventCategories.Vanilla;
 
             ScaleList.Add(ScaleType.MinHp, new Scale(1.0f, 0.03f, 1.0f, 4.0f));
             ScaleList.Add(ScaleType.MaxHp, new Scale(2.0f, 0.04f, 2.0f, 6.0f));

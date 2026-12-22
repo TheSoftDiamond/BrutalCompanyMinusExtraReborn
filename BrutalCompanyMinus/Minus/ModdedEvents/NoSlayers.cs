@@ -21,6 +21,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Weight = 3;
             Descriptions = new List<string>() { "No miniguns at all for today", "Unloaded Hangar corp. has removed all slayers in this area!" };
             ColorHex = "#008000";
+            Category = EventCategories.Modded | EventCategories.Enemy;
             Type = EventType.Remove;
             Aliases = new List<string>() { "NoSlayer" };
 

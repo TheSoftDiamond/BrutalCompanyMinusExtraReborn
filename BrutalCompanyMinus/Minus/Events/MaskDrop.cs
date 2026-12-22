@@ -31,6 +31,8 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Insane;
             isSpecialEvent = true;
             showTip = true;
+
+            Category = EventCategories.Enemy | EventCategories.Vanilla | EventCategories.Gimmick;
             TipTitle = new List<string>() { "WARNING", "ALERT", "DANGER" };
             TipMessages = new List<string>() { "UNAUTHORIZED SHIPS DETECTED", "DETECTING RADIO WAVES", "WHO ARE THEY...?", "UNAUTHORIZED SHIPS IN ORBIT" };
 

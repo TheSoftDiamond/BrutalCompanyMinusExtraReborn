@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Wait...thats not a plushie", "Thats scary", "TakeyGoku" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Modded | EventCategories.Enemy;
 
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 Assets.EnemyName.Bracken,

@@ -32,6 +32,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.VeryBad;
             Aliases = new List<string>() { "ExplodingScrap", "ScrapExplodes", "ScrapGoBoom" };
             isBetaEvent = true;
+            Category = EventCategories.Scrap | EventCategories.Gimmick | EventCategories.Vanilla;
 
             ScaleList.Add(ScaleType.Percentage, new Scale(40.0f, 2.5f, 40.0f, 85.0f));
         }

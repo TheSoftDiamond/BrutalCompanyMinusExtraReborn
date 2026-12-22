@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "The company has ordered a big delivery on this planet.", "A Luxurious cargo descends.", "Corporate has sent you a massive package." };
             ColorHex = "#00FF00";
             Type = EventType.VeryGood;
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(SmallDelivery) };
 

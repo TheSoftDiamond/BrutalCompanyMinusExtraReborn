@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FF0000";
             Type = EventType.Bad;
             Aliases = new List<string>() { "HoardingBug" };
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
 
             EventsToSpawnWith = new List<string>() { nameof(ScarceOutsideScrap) };
 

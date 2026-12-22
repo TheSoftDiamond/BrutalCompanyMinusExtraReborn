@@ -25,6 +25,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#008000";
             Type = EventType.Remove;
             Aliases = new List<string>() { "NoWorms" };
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
         }
 
         public override bool AddEventIfOnly() => Manager.SpawnExists(Assets.EnemyName.EarthLeviathan);

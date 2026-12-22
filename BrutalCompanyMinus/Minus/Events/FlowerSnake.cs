@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "It helps if you weight a little more", "These might take your head off", "Flower snakes!" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
 
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 Assets.EnemyName.FlowerSnake,

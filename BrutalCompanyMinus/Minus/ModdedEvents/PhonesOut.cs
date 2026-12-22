@@ -18,6 +18,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Please leave a message after the beep..", "Bad reception", "Phone lines are down", "I think the phones are broken" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Modded | EventCategories.Gimmick;
 
         }
 

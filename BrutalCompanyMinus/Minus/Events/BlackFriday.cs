@@ -23,6 +23,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#00FF00";
             Type = EventType.VeryGood;
 
+            Category = EventCategories.Economy | EventCategories.Vanilla;
+
             EventsToRemove = new List<string>() { nameof(ShipmentFees) };
 
             ScaleList.Add(ScaleType.MinPercentageCut, new Scale(25.0f, 0.7f, 25.0f, 95.0f));

@@ -27,6 +27,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#800000";
             Type = EventType.VeryBad;
 
+            Category = EventCategories.Modded | EventCategories.Hazard;
+
             isBetaEvent = true;
 
             ScaleList.Add(ScaleType.MinDensity, new Scale(0.0025f, 0.0001f, 0.004f, 0.0215f));

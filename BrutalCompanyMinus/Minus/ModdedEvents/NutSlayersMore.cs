@@ -17,6 +17,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#000000";
             Type = EventType.Insane;
             Aliases = new List<string>() { "NutslayerMore" };
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(HeavyRain), nameof(Raining), nameof(Masked)};
 

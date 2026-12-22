@@ -18,6 +18,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "GET OUT WHILE YOU STILL CAN!!!", "Proximity Alert: Ruler Detected.", "SLAP!", "I HEAR MATH!" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Modded | EventCategories.Enemy;
 
             monstersToSpawn = new List<MonsterEvent>()
             {

@@ -18,6 +18,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "MEOW!", "Aw, its a kitty cat", "They need your help", "Protect them from the dogs" };
             ColorHex = "#FFFFFF";
             Type = EventType.Neutral;
+            Category = EventCategories.Modded | EventCategories.Scrap;
 
             EventsToRemove = new List<string>() { nameof(SID) };
 

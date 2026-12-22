@@ -23,6 +23,9 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FF0000";
             Type = EventType.Bad;
 
+
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
+
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 Assets.EnemyName.Masked,
                 new Scale(10.0f, 0.4f, 10.0f, 50.0f),

@@ -24,6 +24,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Some mines have turned into scrap...", "This was a wonderful idea", "Beep, Beep, Beep.", "You can now sell some of the landmines." };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Scrap | EventCategories.Gimmick | EventCategories.Vanilla;
             Aliases = new List<string>() { "GrabbableLandmine" };
 
             ScaleList.Add(ScaleType.Rarity, new Scale(0.33f, 0.0066f, 0.33f, 1.0f));

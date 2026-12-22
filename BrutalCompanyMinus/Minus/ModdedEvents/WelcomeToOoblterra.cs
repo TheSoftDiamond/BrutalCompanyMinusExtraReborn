@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Welcome to Ooblterra", "Its in the name... Ooblterra!", "Ooblterra is a place of horror and monsters" };
             ColorHex = "#FF0000";
             Type = EventType.VeryBad;
+            Category = EventCategories.Modded | EventCategories.Enemy;
 
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 "Wanderer",

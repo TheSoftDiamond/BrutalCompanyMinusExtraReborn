@@ -19,6 +19,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Door control circuit: FAILURE", "Door control circuit malfunction" };
             ColorHex = "#FF0000";
             Type = EventType.VeryBad;
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(DoorOverdriveEv), nameof(DoorFailure), nameof(ShipCoreFailure) };
         }

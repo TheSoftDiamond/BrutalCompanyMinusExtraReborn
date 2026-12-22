@@ -31,6 +31,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Aliases = new List<string>() { "BadDropShip", "DropEnemies" };
             isBetaEvent = true;
             isSpecialEvent = true;
+            Category = EventCategories.Enemy | EventCategories.Gimmick | EventCategories.Vanilla;
 
             ScaleList.Add(ScaleType.MinSpawned, new Scale(1.0f, 0.0f, 1.0f, 1.0f));
             ScaleList.Add(ScaleType.MaxSpawned, new Scale(4.0f, 0.0f, 4.0f, 4.0f));

@@ -25,6 +25,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#008000";
             Type = EventType.Good;
 
+            Category = EventCategories.Enemy | EventCategories.Gimmick | EventCategories.Vanilla;
+
             EventsToRemove = new List<string>() { nameof(AntiBounty) };
 
             ScaleList.Add(ScaleType.MinValue, new Scale(20.0f, 0.4f, 20.0f, 60.0f));

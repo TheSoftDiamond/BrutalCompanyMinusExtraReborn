@@ -24,6 +24,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#008000";
             Type = EventType.Good;
 
+            Category = EventCategories.Economy | EventCategories.Vanilla;
+
             ScaleList.Add(ScaleType.MinCash, new Scale(75.0f, 2.25f, 75.0f, 300.0f));
             ScaleList.Add(ScaleType.MaxCash, new Scale(125.0f, 3.75f, 125.0f, 400.0f));
         }

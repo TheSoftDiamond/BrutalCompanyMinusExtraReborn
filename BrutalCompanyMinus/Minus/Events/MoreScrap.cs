@@ -23,6 +23,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#008000";
             Type = EventType.Good;
 
+            Category = EventCategories.Scrap | EventCategories.Vanilla;
+
             ScaleList.Add(ScaleType.ScrapAmount, new Scale(1.1f, 0.007f, 1.1f, 1.8f));
         }
 

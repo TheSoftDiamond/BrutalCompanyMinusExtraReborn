@@ -24,6 +24,9 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Neutral;
             Aliases = new List<string>() { "Locust" };
 
+
+            Category = EventCategories.Enemy | EventCategories.Neutral | EventCategories.Vanilla;
+
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 Assets.EnemyName.RoamingLocust,
                 new Scale(0.0f, 0.0f, 0.0f, 0.0f),

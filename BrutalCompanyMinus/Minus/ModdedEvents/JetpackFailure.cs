@@ -19,6 +19,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Out of jet fuel", "Warning! Jetpacks not permited in this area!" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
         }
 
         public override void Execute()

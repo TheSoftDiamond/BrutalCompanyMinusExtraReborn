@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#800000";
             Type = EventType.VeryBad;
             Aliases = new List<string>() { "OldBird" };
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
 
             EventsToSpawnWith = new List<string>() { nameof(Landmines), nameof(OutsideLandmines) };
 

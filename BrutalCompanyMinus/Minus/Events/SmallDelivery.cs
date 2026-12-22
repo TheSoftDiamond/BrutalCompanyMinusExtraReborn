@@ -23,6 +23,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#008000";
             Type = EventType.Good;
 
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
+
             ScaleList.Add(ScaleType.MinItemAmount, new Scale(2.0f, 0.06f, 2.0f, 8.0f));
             ScaleList.Add(ScaleType.MaxItemAmount, new Scale(3.0f, 0.09f, 3.0f, 12.0f));
             ScaleList.Add(ScaleType.MinValue, new Scale(0.0f, 0.0f, 0.0f, 0.0f));

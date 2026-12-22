@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "No flying turrets today", "You wont see any flying turrets today", "No air snipers", "NoMantiToils...phew..." };
             ColorHex = "#008000";
             Type = EventType.Remove;
+            Category = EventCategories.Modded | EventCategories.Enemy;
             Aliases = new List<string>() { "NoMantitoil" };
 
             //      EventsToSpawnWith = new List<string>() { nameof(NoBirds)}; Deprecated

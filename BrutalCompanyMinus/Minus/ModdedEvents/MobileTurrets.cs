@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FF0000";
             Type = EventType.Bad;
             Aliases = new List<string>() { "MobileTurret" };
+            Category = EventCategories.Modded | EventCategories.Hazard;
 
 
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(

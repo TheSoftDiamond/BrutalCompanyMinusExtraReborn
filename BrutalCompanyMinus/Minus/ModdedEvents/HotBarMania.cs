@@ -18,6 +18,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#008000";
             Type = EventType.Good;
             EventsToRemove = new List<string>() { nameof(HotBarHassle) };
+            Category = EventCategories.Modded | EventCategories.Gimmick;
         }
 
         public override bool AddEventIfOnly() => Compatibility.HotBarPlusPresent;

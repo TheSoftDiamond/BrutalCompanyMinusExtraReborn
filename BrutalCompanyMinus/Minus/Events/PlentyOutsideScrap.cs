@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "There is some scrap to be found outside.", "This facility lacks proper waste disposal", "Yay, scrap outside" };
             ColorHex = "#00FF00";
             Type = EventType.VeryGood;
+            Category = EventCategories.Scrap | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(ScarceOutsideScrap) };
 

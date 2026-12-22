@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#008000";
             Type = EventType.Good;
             Aliases = new List<string>() { "Teeth", "Denture" };
+            Category = EventCategories.Scrap | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(SID), nameof(RealityShift) };
 

@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "No gangs", "No stealing", "It's free real estate" };
             ColorHex = "#008000";
             Type = EventType.Remove;
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
             Aliases = new List<string>() { "NoBaboonHawks", "NoBaboon", "NoBaboonHawk" };
 
             EventsToRemove = new List<string>() { nameof(BaboonHorde), nameof(Hell) };

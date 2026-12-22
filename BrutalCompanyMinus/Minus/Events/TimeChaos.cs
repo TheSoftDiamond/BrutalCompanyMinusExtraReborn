@@ -31,6 +31,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Insane;
             isSpecialEvent = true;
             Aliases = new List<string>() { "FastDay", "MadeInHeaven" };
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(VeryEarlyShip), nameof(EarlyShip), nameof(LateShip), nameof(VeryLateShip), nameof(Hell) };
 

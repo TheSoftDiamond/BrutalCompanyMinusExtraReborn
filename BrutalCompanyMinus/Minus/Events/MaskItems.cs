@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Funny Faces, Everywhere", "As long as you dont put it on", "Silly masks, guaranteed comedic fun", "Just dont become of one of them with this..." };
             ColorHex = "#FFFFFF";
             Type = EventType.Neutral;
+            Category = EventCategories.Scrap | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(SID), nameof(RealityShift) };
 

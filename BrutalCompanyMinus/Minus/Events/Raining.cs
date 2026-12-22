@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "It's raining out here", "Rain...", "The only thing you will see in Ireland" };
             ColorHex = "#FFFFFF";
             Type = EventType.Neutral;
+            Category = EventCategories.Weather | EventCategories.Vanilla;
         }
 
         public override bool AddEventIfOnly()

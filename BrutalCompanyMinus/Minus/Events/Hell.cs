@@ -32,6 +32,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#8B008B";
             Type = EventType.Insane;
 
+            Category = EventCategories.Enemy | EventCategories.Hazard | EventCategories.Weather | EventCategories.Gimmick | EventCategories.Vanilla;
+
             EventsToRemove = new List<string>() { nameof(Trees), nameof(LeaflessBrownTrees), nameof(Gloomy), nameof(Raining), nameof(HeavyRain), nameof(Warzone), nameof(EarlyShip), nameof(LateShip), nameof(VeryEarlyShip), nameof(VeryLateShip), nameof(MajoraMoon) };
             EventsToSpawnWith = new List<string>() { nameof(LeaflessTrees), nameof(FacilityGhost), nameof(Spiders), nameof(Thumpers), nameof(Landmines) };
 

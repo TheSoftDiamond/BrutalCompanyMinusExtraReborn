@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Unsafe outside", "Outside is nothing but turrets" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Hazard | EventCategories.Gimmick | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(RealityShift), nameof(NoMantitoil), nameof(SafeOutside) };
 

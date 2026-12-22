@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Egg Hunt", "Don't throw it too close", "Can you find them all?" };
             ColorHex = "#FFA500";
             Type = EventType.Neutral;
+            Category = EventCategories.Scrap | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(SID), nameof(RealityShift) };
             Aliases = new List<string>() { "EasterEgg" };

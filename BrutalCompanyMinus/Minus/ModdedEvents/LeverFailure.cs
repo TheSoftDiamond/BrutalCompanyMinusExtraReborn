@@ -19,6 +19,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Ship hydraulics: OFFLINE", "Ship lever malfunction" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
         }
 
         public override bool AddEventIfOnly() => !Compatibility.SuperEclipsePresent;

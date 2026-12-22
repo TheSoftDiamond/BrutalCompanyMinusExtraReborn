@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "More entrances!", "More exits!", "Where does this lead?" };
             ColorHex = "#008000";
             Type = EventType.Good;
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
 
             ScaleList.Add(ScaleType.MinAmount, new Scale(2.0f, 0.03f, 2.0f, 5.0f));
             ScaleList.Add(ScaleType.MaxAmount, new Scale(3.0f, 0.05f, 3.0f, 8.0f));

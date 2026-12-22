@@ -25,6 +25,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#00FF00";
             Type = EventType.VeryGood;
             isBetaEvent = true;
+            Category = EventCategories.Gimmick | EventCategories.Enemy | EventCategories.Vanilla;
         }
 
         //public override bool AddEventIfOnly() => !Compatibility.lethalEscapePresent;

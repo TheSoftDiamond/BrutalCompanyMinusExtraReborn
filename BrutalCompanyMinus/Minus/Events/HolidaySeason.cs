@@ -24,6 +24,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FF0000";
             Type = EventType.Bad;
 
+            Category = EventCategories.Enemy | EventCategories.Scrap | EventCategories.Vanilla;
+
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 Assets.EnemyName.NutCracker,
                 new Scale(7.0f, 0.28f, 7.0f, 35.0f),
