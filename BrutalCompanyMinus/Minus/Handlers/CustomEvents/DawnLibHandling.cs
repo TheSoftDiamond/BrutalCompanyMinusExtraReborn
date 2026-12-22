@@ -31,7 +31,7 @@ namespace BrutalCompanyMinus.Minus.Handlers.CustomEvents
                 Log.LogInfo($"Event name: {_event.GetType().Name}");
                 if (_event is GeneralCustomEvent customEvent)
                 {
-                    Log.LogInfo($"Event {customEvent.Name()} is a GeneralCustomEvent, checking hazard events...");
+                    Log.LogInfo($"Event {customEvent.Name()} is a GeneralCustomEvent, checking Hazard events...");
                     foreach (GeneralCustomEvent.HazardEvent hazard in customEvent.hazardEvents)
                     {
                         Log.LogInfo("Processing...");
@@ -44,7 +44,7 @@ namespace BrutalCompanyMinus.Minus.Handlers.CustomEvents
         }
 
         /// <summary>
-        /// Registers and processes an inside hazard dynamically during a regular event's Execute method.
+        /// Registers and processes an inside Hazard dynamically during a regular event's Execute method.
         /// </summary>
         [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
         public static void DynamicInsideHazard(string hazardName, MEvent.Scale minCount, MEvent.Scale maxCount, InsideHazardData.SpawnOptions_ options, MEvent.EventType eventType)
@@ -71,7 +71,7 @@ namespace BrutalCompanyMinus.Minus.Handlers.CustomEvents
         }
 
         /// <summary>
-        /// Registers and processes an outside hazard dynamically during a regular event's Execute method.
+        /// Registers and processes an outside Hazard dynamically during a regular event's Execute method.
         /// </summary>
         [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
         public static void DynamicOutsideHazard(string hazardName, MEvent.Scale minDensity, MEvent.Scale maxDensity, MEvent.EventType eventType)
