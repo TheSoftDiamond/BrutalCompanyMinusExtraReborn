@@ -391,6 +391,11 @@ namespace BrutalCompanyMinus.Minus
             System.Random rng = new System.Random(StartOfRound.Instance.randomMapSeed + 32345 + Environment.TickCount);
             int eventsToSpawn = (int)MEvent.Scale.Compute(Configuration.eventsToSpawn, MEvent.EventType.Neutral) + RoundManager.Instance.GetRandomWeightedIndex(Configuration.weightsForExtraEvents.IntArray(), rng);
 
+            if (eventsToChooseForm.Count <= eventsToSpawn)
+            { 
+                eventsToSpawn = Math.Clamp(eventsToSpawn, 0, eventsToChooseForm.Count);
+            }
+
             if (Configuration.scaleHeat.Value)
             {
                 float currentHeat = currentHeatDifficulty();
