@@ -36,7 +36,7 @@ namespace BrutalCompanyMinus.Minus.Handlers.CustomEvents
                                 hazard = jsonObject.ToObject<OutsideHazardData>();
                                 break;
                             default:
-                                throw new JsonSerializationException("Unknown hazard type: " + typeName);
+                                throw new JsonSerializationException("Unknown Hazard type: " + typeName);
                         }
 
                         if (hazard != null)
