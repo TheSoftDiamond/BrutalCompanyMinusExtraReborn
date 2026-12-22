@@ -14,8 +14,9 @@ using static BrutalCompanyMinus.Helper;
 using BrutalCompanyMinus.Minus.MonoBehaviours;
 using System;
 using EventType = BrutalCompanyMinus.Minus.MEvent.EventType;
-using System.ComponentModel;
-using Steamworks.ServerList;
+using System.Linq;
+using System.IO;
+using System.Text.RegularExpressions;
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
 namespace BrutalCompanyMinus
@@ -233,8 +234,8 @@ namespace BrutalCompanyMinus
             Economy = 1 << 6,
             Enemy = 1 << 7,
             Scrap = 1 << 8,
-            weather = 1 << 9,
-            hazard = 1 << 10,
+            Weather = 1 << 9,
+            Hazard = 1 << 10,
             Misc = 1 << 11,
             All = ~0
         }
@@ -837,7 +838,7 @@ namespace BrutalCompanyMinus
             List<MEvent> newEvents = new List<MEvent>();
             foreach (MEvent e in EventManager.events)
             {
-                if (!e.Enabled)
+                if (!e.Enabled || isFiltered(e) || !isOnProfile(e))
                 {
                     EventManager.disabledEvents.Add(e);
                 }
@@ -911,7 +912,7 @@ namespace BrutalCompanyMinus
                             EventManager.categoryMisc.Add(e);
                             break;
                     }
-                }
+                 }
             }
             EventManager.events = newEvents;
 
@@ -943,6 +944,82 @@ namespace BrutalCompanyMinus
             //extensiveSettingsConfig.Save();
 
             Initalized = true;
+        }
+
+        /// <summary>
+        /// Checks if the event is on any profile list. If profiles are disabled, it will return false.
+        /// If the event is on any profile list, it will return true, otherwise it will return false.
+        /// </summary>
+        /// <param name="e"></param>
+        /// <returns></returns>
+        private static bool isOnProfile(MEvent e)
+        {
+            if (!Configuration.enableProfiles.Value) return true;
+
+            List<string> profileList = profileListsToCheck.Value.Trim().ToLower().Split(',').ToList();
+
+            foreach (string profileFile in System.IO.Directory.GetFiles(profileFolder))
+            {
+
+                if (profileFile.EndsWith(".txt") && profileList.Contains(Regex.Replace(profileFile, @"^.*[\\/]|\.txt$", "").ToLower().Trim()))
+                {
+                    List<string> profileContents = File.ReadAllLines(profileFile).Select(x => x.Trim().ToLower()).ToList();
+
+                    if (profileContents.Contains(e.Name().Trim().ToLower()) || e.Aliases.Any(x => profileContents.Equals(x.Trim().ToLower())))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Checks if the event is filtered out by the global event filter. 
+        /// If the global event filter is disabled, it will return false.
+        /// </summary>
+        /// <param name="e"></param>
+        /// <returns></returns>
+        private static bool isFiltered(MEvent e)
+        {
+            if (GlobalEventFilter == null) return false;
+
+            bool isAllOn = Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.All);
+            if (isAllOn) return false;
+
+            bool isFilteredByModded = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Modded);
+            bool isFilteredByVanilla = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Vanilla);
+            bool isFilteredByCustom = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Custom);
+            bool isFilteredByExternal = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.External);
+            bool isFilteredByNeutral = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Neutral);
+            bool isFilteredByGimmick = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Gimmick);
+            bool isFilteredByEconomy = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Economy);
+            bool isFilteredByEnemy = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Enemy);
+            bool isFilteredByScrap = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Scrap);
+            bool isFilteredByWeather = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Weather);
+            bool isFilteredByHazard = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Hazard);
+            bool isFilteredByMisc = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Misc);
+
+            if (ExtraLogging.Value)
+            { 
+                Log.LogInfo($"Event: {e.Name()}, Category: {e.Category}, Filtered By Modded: {isFilteredByModded}, Filtered By Vanilla: {isFilteredByVanilla}, Filtered By Custom: {isFilteredByCustom}, Filtered By External: {isFilteredByExternal}, Filtered By Neutral: {isFilteredByNeutral}, Filtered By Gimmick: {isFilteredByGimmick}, Filtered By Economy: {isFilteredByEconomy}, Filtered By Enemy: {isFilteredByEnemy}, Filtered By Scrap: {isFilteredByScrap}, Filtered By Weather: {isFilteredByWeather}, Filtered By Hazard: {isFilteredByHazard}, Filtered By Misc: {isFilteredByMisc}");
+            }
+
+            if (e.Category.HasFlag(EventCategories.Modded) && isFilteredByModded) return true;
+            if (e.Category.HasFlag(EventCategories.Vanilla) && isFilteredByVanilla) return true;
+            if (e.Category.HasFlag(EventCategories.Custom) && isFilteredByCustom) return true;
+            if (e.Category.HasFlag(EventCategories.External) && isFilteredByExternal) return true;
+            if (e.Category.HasFlag(EventCategories.Neutral) && isFilteredByNeutral) return true;
+            if (e.Category.HasFlag(EventCategories.Gimmick) && isFilteredByGimmick) return true;
+            if (e.Category.HasFlag(EventCategories.Economy) && isFilteredByEconomy) return true;
+            if (e.Category.HasFlag(EventCategories.Enemy) && isFilteredByEnemy) return true;
+            if (e.Category.HasFlag(EventCategories.Scrap) && isFilteredByScrap) return true;
+            if (e.Category.HasFlag(EventCategories.Weather) && isFilteredByWeather) return true;
+            if (e.Category.HasFlag(EventCategories.Hazard) && isFilteredByHazard) return true;
+            if (e.Category.HasFlag(EventCategories.Misc) && isFilteredByMisc) return true;
+
+            return false;
         }
 
         private static void CreateAllEnemiesConfig()
