@@ -26,6 +26,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FF0000";
             Type = EventType.Bad;
 
+            Category = EventCategories.Weather | EventCategories.Vanilla;
+
             EventsToRemove = new List<string>() { nameof(Raining), nameof(Gloomy), nameof(HeavyRain) };
         }
 

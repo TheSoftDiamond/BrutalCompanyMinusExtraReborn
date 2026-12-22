@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "TakeyGoku... but small", "TakeyGoku plushie" };
             ColorHex = "#008000";
             Type = EventType.Good;
+            Category = EventCategories.Modded | EventCategories.Scrap;
 
             scrapTransmutationEvent = new ScrapTransmutationEvent(
                 new Scale(0.5f, 0.008f, 0.5f, 0.9f),

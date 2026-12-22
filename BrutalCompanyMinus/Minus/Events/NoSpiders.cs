@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#008000";
             Type = EventType.Remove;
             Aliases = new List<string>() { "NoSpider" };
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(Spiders), nameof(Arachnophobia), nameof(Hell), nameof(NutSlayer) };
         }

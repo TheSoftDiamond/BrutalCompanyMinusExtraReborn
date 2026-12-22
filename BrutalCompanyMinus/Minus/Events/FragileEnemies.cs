@@ -24,6 +24,9 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Good;
             Aliases = new List<string>() { "FragileEnemy" };
 
+
+            Category = EventCategories.Enemy | EventCategories.Gimmick | EventCategories.Vanilla;
+
             EventsToRemove = new List<string>() { nameof(StrongEnemies) };
 
             ScaleList.Add(ScaleType.MinHp, new Scale(-2.0f, -0.04f, -6.0f, -2.0f));

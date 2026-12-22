@@ -22,6 +22,8 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "--Nothing--", "Literlly nothing", "Wow it's nothing", "---", "The clouds are happy", "In a suprising twist, nothing happens.", "Consider this a good thing" };
             ColorHex = "#FFFFFF";
             Type = EventType.Neutral;
+
+            Category = EventCategories.Neutral | EventCategories.Vanilla;
         }
     }
 }

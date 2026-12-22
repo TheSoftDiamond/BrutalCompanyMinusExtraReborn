@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Hope you like miniguns, because they are everywhere", "MantiSlayers and ToilSlayers.... good luck!" };
             ColorHex = "#800000";
             Type = EventType.VeryBad;
+            Category = EventCategories.Modded | EventCategories.Enemy;
 
             EventsToRemove = new List<string>() { nameof(Coilhead), nameof(AntiCoilhead), nameof(ToilHead), nameof(Mantitoil), nameof(ToilSlayer), nameof(MantiToilSlayer), nameof(NoSlayers), nameof(NoMantitoil) };
 

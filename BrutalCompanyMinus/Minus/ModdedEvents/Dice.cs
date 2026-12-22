@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#008000";
             Type = EventType.Good;
             Aliases = new List<string>() { "Dices" };
+            Category = EventCategories.Scrap | EventCategories.Modded;
 
             scrapTransmutationEvent = new ScrapTransmutationEvent(
                 new Scale(0.5f, 0.008f, 0.5f, 0.9f),

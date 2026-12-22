@@ -34,6 +34,7 @@ namespace BrutalCompanyMinus.Minus.CustomEvents
             {
                 name = eventData.Name;
                 Type = eventData.Type;
+                Category = eventData.Categories;
                 Weight = eventData.Weight;
                 ColorHex = eventData.Color;
                 Descriptions = eventData.Descriptions;

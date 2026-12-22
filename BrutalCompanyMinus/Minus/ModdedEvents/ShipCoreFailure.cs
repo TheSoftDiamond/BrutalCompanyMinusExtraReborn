@@ -16,6 +16,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Ship core failure!", "This is bad, all ship systems are offline" };
             ColorHex = "#800000";
             Type = EventType.VeryBad;
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
 
             EventsToSpawnWith = new List<string>() { nameof(DoorFailure), nameof(ItemChargerFailure), 
                 nameof(LeverFailure), nameof(ManualCameraFailure), nameof(TeleporterFailure), nameof(TerminalFailure), nameof(WalkieFailure), nameof(ShipLightsFailure) };

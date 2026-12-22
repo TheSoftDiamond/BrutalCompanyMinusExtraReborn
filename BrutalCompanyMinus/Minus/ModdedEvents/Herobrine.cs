@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Herobrine has been removed from the game.", "What is that...", "The apparition is here to take your soul." };
             ColorHex = "#800000";
             Type = EventType.VeryBad;
+            Category = EventCategories.Modded | EventCategories.Enemy;
 
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 "Herobrine",

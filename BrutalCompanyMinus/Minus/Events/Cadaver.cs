@@ -24,6 +24,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#800000";
             Type = EventType.VeryBad;
             Aliases = new List<string>() { "Cadavers" };
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
 
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 Assets.EnemyName.CadaverGrowths,

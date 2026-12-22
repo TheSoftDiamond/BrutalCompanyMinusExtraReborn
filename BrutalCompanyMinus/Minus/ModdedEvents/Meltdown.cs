@@ -28,6 +28,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Core Breach Detected", "Meltdown Imminent", "A tiny puff of smoke" };
             ColorHex = "#800000";
             Type = EventType.VeryBad;
+            Category = EventCategories.Modded | EventCategories.Gimmick;
 
         }
 

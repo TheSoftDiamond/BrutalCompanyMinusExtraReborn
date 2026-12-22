@@ -19,6 +19,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FF0000";
             Type = EventType.Bad;
             Aliases = new List<string>() { "LeafBoy" };
+            Category = EventCategories.Modded | EventCategories.Enemy;
 
             EventsToSpawnWith = new List<string>() { nameof(Dogs) };
 

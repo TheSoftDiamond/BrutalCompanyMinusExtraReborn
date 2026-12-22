@@ -22,6 +22,8 @@ namespace BrutalCompanyMinus.Minus.Events
 
             EventsToRemove = new List<string>() { nameof(SID) };
 
+            Category = EventCategories.Modded | EventCategories.Enemy | EventCategories.Scrap;
+
             monstersToSpawn = new List<MonsterEvent>()
             {
                 new MonsterEvent(

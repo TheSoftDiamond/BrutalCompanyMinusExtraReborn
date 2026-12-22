@@ -24,6 +24,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#00FF00";
             Type = EventType.VeryGood;
 
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
+
             EventsToRemove = new List<string>() { nameof(LateShip), nameof(EarlyShip), nameof(VeryLateShip), nameof(Hell) };
 
             ScaleList.Add(ScaleType.TimeMin, new Scale(-480.0f, -0.55f, -480.0f, -240.0f));

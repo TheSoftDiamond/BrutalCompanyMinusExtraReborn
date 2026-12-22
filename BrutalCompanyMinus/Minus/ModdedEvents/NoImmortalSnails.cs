@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Weight = 1;
             Descriptions = new List<string>() { "No slow moving things", "No immortal snails", "No thermonuclear bombs here..." };
             ColorHex = "#008000";
+            Category = EventCategories.Modded | EventCategories.Enemy;
             Type = EventType.Remove;
             Aliases = new List<string>() { "NoImmortalSnail" };
         }

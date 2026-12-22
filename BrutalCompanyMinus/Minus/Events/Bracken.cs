@@ -25,6 +25,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.VeryBad;
             Aliases = new List<string>() { "Brackens" };
 
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
 
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 Assets.EnemyName.Bracken,

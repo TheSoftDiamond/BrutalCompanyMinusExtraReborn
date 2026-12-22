@@ -18,6 +18,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FF0000";
             Type = EventType.Bad;
             EventsToRemove = new List<string>() { nameof(HotBarMania) };
+
+            Category = EventCategories.Modded | EventCategories.Gimmick;
         }
 
         public override bool AddEventIfOnly() => Compatibility.HotBarPlusPresent;

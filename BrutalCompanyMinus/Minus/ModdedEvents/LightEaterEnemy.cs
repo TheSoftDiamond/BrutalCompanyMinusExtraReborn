@@ -18,6 +18,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Do you favor light?", "Imagine if you dont have light" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Modded | EventCategories.Enemy;
 
             monstersToSpawn = new List<MonsterEvent>()
             {

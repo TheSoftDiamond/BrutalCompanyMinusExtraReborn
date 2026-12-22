@@ -24,6 +24,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#800000";
             Type = EventType.VeryBad;
             Aliases = new List<string>() { "InsideBee" };
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(Bees) };
 

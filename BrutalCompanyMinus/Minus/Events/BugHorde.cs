@@ -23,6 +23,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#800000";
             Type = EventType.VeryBad;
 
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
+
             EventsToRemove = new List<string>() { nameof(HoardingBugs), nameof(KamikazieBugs) };
             EventsToSpawnWith = new List<string> { nameof(ScarceOutsideScrap) };
 

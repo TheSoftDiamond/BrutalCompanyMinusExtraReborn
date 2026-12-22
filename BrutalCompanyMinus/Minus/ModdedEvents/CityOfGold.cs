@@ -24,6 +24,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.VeryGood;
 
             EventsToRemove = new List<string>() { nameof(SID), nameof(GoldenBars) };
+            Category = EventCategories.Scrap | EventCategories.Modded;
 
             scrapTransmutationEvent = new ScrapTransmutationEvent(
                 new Scale(0.5f, 0.008f, 0.5f, 0.9f),

@@ -25,6 +25,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Probably the quietest it's ever been", "You will not regret today!" };
             ColorHex = "#00FFFF";
             Type = EventType.Rare;
+            Category = EventCategories.Gimmick | EventCategories.Enemy | EventCategories.Vanilla;
             isBetaEvent = true;
             isSpecialEvent = true;
         }

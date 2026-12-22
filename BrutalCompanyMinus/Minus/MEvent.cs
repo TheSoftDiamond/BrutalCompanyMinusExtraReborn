@@ -28,6 +28,11 @@ namespace BrutalCompanyMinus.Minus
         public EventType Type = EventType.Neutral;
 
         /// <summary>
+        /// Set in what event categories this event belongs to.
+        /// </summary>
+        public EventCategories Category = EventCategories.Neutral;
+
+        /// <summary>
         /// If true event will appear, if false event will not appear.
         /// </summary>
         public bool Enabled = true;
@@ -133,6 +138,23 @@ namespace BrutalCompanyMinus.Minus
         public enum EventType
         {
             Insane, VeryBad, Bad, Neutral, Good, VeryGood, Rare, Remove
+        }
+
+        [Flags]
+        public enum EventCategories
+        { 
+            Neutral = 0,
+            Modded = 1 << 0,
+            Vanilla = 1 << 1,
+            External = 1 << 2,
+            Custom = 1 << 3,
+            Gimmick = 1 << 4,
+            Economy = 1 << 5,
+            Enemy = 1 << 6,
+            Scrap = 1 << 7,
+            Weather = 1 << 8,
+            Hazard = 1 << 9,
+            Misc = 1 << 10,
         }
 
         /// <summary>

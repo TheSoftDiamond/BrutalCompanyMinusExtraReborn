@@ -14,8 +14,9 @@ using static BrutalCompanyMinus.Helper;
 using BrutalCompanyMinus.Minus.MonoBehaviours;
 using System;
 using EventType = BrutalCompanyMinus.Minus.MEvent.EventType;
-using System.ComponentModel;
-using Steamworks.ServerList;
+using System.Linq;
+using System.IO;
+using System.Text.RegularExpressions;
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
 namespace BrutalCompanyMinus
@@ -31,6 +32,7 @@ namespace BrutalCompanyMinus
         public static List<List<string>> eventDescriptions = new List<List<string>>();
         public static List<ConfigEntry<string>> eventColorHexes = new List<ConfigEntry<string>>();
         public static List<ConfigEntry<MEvent.EventType>> eventTypes = new List<ConfigEntry<MEvent.EventType>>();
+        public static List<ConfigEntry<MEvent.EventCategories>> eventCategories = new List<ConfigEntry<MEvent.EventCategories>>();
         public static List<Dictionary<ScaleType, Scale>> eventScales = new List<Dictionary<ScaleType, Scale>>();
         
         public static List<ConfigEntry<bool>> showTip = new List<ConfigEntry<bool>>();
@@ -153,6 +155,11 @@ namespace BrutalCompanyMinus
         // Custom Events and Settings
         public static string customEventsFolder = Paths.ConfigPath + "\\BrutalCompanyMinusExtraReborn\\CustomEvents";
 
+        //Profile
+        public static string profileFolder = Paths.ConfigPath + "\\BrutalCompanyMinusExtraReborn\\Profiles";
+        public static ConfigEntry<bool>? enableProfiles;
+        public static ConfigEntry<string> profileListsToCheck;
+
         // Localization settings
         public static ConfigEntry<string>? MsgEventTitle, MsgScrapValue, MsgScrapAmount, MsgFactorySize, MsgSpawnChance, MsgSpawnCap, MsgBonusEnemyhp, MsgOther, MsgInsane, MsgVeryBad, MsgBad, MsgNeutral, MsgGood, MsgVeryGood, MsgRare, MsgRemove, MsgEventType, MsgDIfficultyTitle, MsgDifficultyAmount, MsgDay, MsgQuota, MsgShipScrap, MsgMoonRisk, MsgWeather, MsgHeat;
 
@@ -213,6 +220,28 @@ namespace BrutalCompanyMinus
         public static ConfigEntry<bool>? enableBetaEvents;
         public static Scale timeChaosScale = new Scale();
         public static ConfigEntry<string>? transmutationBlacklist;
+
+        [Flags]
+        public enum EventFilterTypes
+        {
+            None = 0,
+            Modded = 1 << 0,
+            Vanilla = 1 << 1,
+            External = 1 << 2,
+            Custom = 1 << 3,
+            Neutral = 1 << 4,
+            Gimmick = 1 << 5,
+            Economy = 1 << 6,
+            Enemy = 1 << 7,
+            Scrap = 1 << 8,
+            Weather = 1 << 9,
+            Hazard = 1 << 10,
+            Misc = 1 << 11,
+            All = ~0
+        }
+
+        public static ConfigEntry<EventFilterTypes>? GlobalEventFilter;
+
         public static ConfigEntry<bool>? handleScanCommand;
         public static ConfigEntry<bool>? speedrunMode;
         public static Scale EventChanceGlobal = new Scale();
@@ -393,6 +422,7 @@ namespace BrutalCompanyMinus
             MoonsToIgnore = difficultyConfig.Bind("Moons Settings", "Moons to Not Spawn Events On", "", "Events will not spawn on these moons. Seperate by comma for each moon name.");
 
 
+
             // Custom scrap settings
             nutSlayerLives = customAssetsConfig.Bind("NutSlayer", "Lives", 5, "If hp reaches zero or below, decrement lives and reset hp until 0 lives.");
             nutSlayerHp = customAssetsConfig.Bind("NutSlayer", "Hp", 6);
@@ -503,7 +533,10 @@ namespace BrutalCompanyMinus
             SilencePrefab = CorePropertiesConfig.Bind("Debugging", "Silence Prefab Warnings?", true, "Silences warnings about potentially missing prefabs");
             GetMethods = CorePropertiesConfig.Bind("Debugging", "Silence Get Method Warnings?", true, "Silences warnings about missing enemies and items from mods not installed.");
             DisableAllEvents = CorePropertiesConfig.Bind("Events Features", "Disable all events?", false, "Setting this to true will disable all events from spawning. This forces zero events.");
-            
+            GlobalEventFilter = CorePropertiesConfig.Bind("Events Features", "What categories of events should be allowed to roll?", EventFilterTypes.All, "This selects what category of events should spawn. The none value is a placeholder and used for programming purposes and will not do anything. Modded Events: All events that depend on external mods for their content.\n\nVanilla Events: Events that run as-is without the need of external content.\n\nExternal Events: Category for developers for external mods.\n\nCustom Events: Category for Custom Events system.\n\nNeutral Events: Events that don't necessarily help or not help. They just kinda are neutral.\n\nGimmick Events: Events that center around a gimmick.\n\nEconomy Events: Economy focused events.\n\nEnemy Events: Events that focus on spawning enemies.\n\nScrap Events: Scrap focused events.\n\nWeather Events: Weather focused events.\n\nHazard Events Hazard-focused events.\n\nMisc Events: Events that do misc functions.\n\nKeep in mind, events can have multiple filters and even if one gets filtered out, it will remove that event.");
+            enableProfiles = CorePropertiesConfig.Bind("Profiles", "Enable Profiles?", false, "Enable Profiles? If this is enabled, you will be able to specify your own profiles for events.");
+            profileListsToCheck = CorePropertiesConfig.Bind("Profiles", "Profile List(s) To Check", "", "Enter the names of each profile you wish to check against. These can be found in the Profiles Folder. Each profile folder file should have event names or alias on its own line.");
+
             dontHandlePower = CorePropertiesConfig.Bind("Mod Compatibility", "Experimental Dont Handle Power?", false, "If you wish to let other mods handle power levels, enable this. Some settings may affect this.");
             dontHandleSpawnCurves = CorePropertiesConfig.Bind("Mod Compatibility", "Experimental Dont Handle Spawn Chance?", false, "If you wish to let other mods handle spawn curves, enable this. Some settings may affect this.");
             AffectPropertiesOutOfEvents = CorePropertiesConfig.Bind("Mod Compatibility", "Let Brutal handle properties outside of events?", true, "Disable this if you wish to let Brutal not handle any propeties outside of events.");
@@ -584,6 +617,24 @@ namespace BrutalCompanyMinus
                 Log.LogWarning("Failed to create custom events folder: " + e.Message);
             }
 
+            //Profile Folder
+            //Custom Events Folder
+            try
+            {
+                if (!System.IO.Directory.Exists(profileFolder))
+                {
+                    System.IO.Directory.CreateDirectory(profileFolder);
+
+                    File.WriteAllText(Path.Combine(profileFolder, "BCM_Classic.txt"), "AllWeather\nAntiCoilhead\nArachnophobia\nBaboonHorde\nBadProduce\nBees\nBigBonus\nBigDelivery\nBirds\nBlackFriday\nBonus\nBounty\nBracken\nBugHorde\nButlers\nCoilhead\nDentures\nDogs\nEarlyShip\nFacilityGhost\nFlowerSnake\nForestGiant\nFragileEnemies\nFullAccess\nGloomy\nGoldenBars\nGoldenFacility\nGrabbableLandmines\nGrabbableTurrets\nHeavyRain\nHell\nHigherScrapValue\nHoardingBugs\nHolidaySeason\nHonk\nInsideBees\nJester\nKamikazieBugs\nLandmines\nLateShip\nLeaflessBrownTrees\nLeaflessTrees\nLittleGirl\nLizard\nLocusts\nMasked\nMoreExits\nMoreScrap\nNoBaboons\nNoBracken\nNoButlers\nNoCoilhead\nNoDogs\nNoGhosts\nNoGiants\nNoHoardingBugs\nNoJester\nNoLandmines\nNoLizards\nNoMasks\nNoNutcracker\nNoOldBird\nNoSlimes\nNoSnareFleas\nNoSpiders\nNoSpikeTraps\nNoThumpers\nNoTurrets\nNoWorm\nNothing\nNutSlayer\nNutcracker\nOldBirds\nOutsideLandmines\nOutsideTurrets\nPickles\nPlentyOutsideScrap\nRaining\nRealityShift\nSafeOutside\nScarceOutsideScrap\nScrapGalore\nShipmentFees\nSlimes\nSmallDelivery\nSmallerMap\nSnareFleas\nSpiders\nSpikeTraps\nStrongEnemies\nThumpers\nTransmuteScrapBig\nTransmuteScrapSmall\nTrees\nTurrets\nWarzone\nWorms");
+
+                    File.WriteAllText(Path.Combine(profileFolder, "BCME.txt"), "AllSlayers\nAllWeather\nAntiCoilhead\nArachnophobia\nBaboonHorde\nBadDice\nBadProduce\nBarbers\nBees\nBigBonus\nBigDelivery\nBirds\nBlackFriday\nBonus\nBounty\nBracken\nBugHorde\nButlers\nCityOfGold\nCleaners\nClock\nCoilhead\nControlPad\nDentures\nDice\nDogs\nDoorCircuitFailure\nDoorFailure\nDoorOverdriveEv\nDustpans\nDweller\nEarlyShip\nFacilityGhost\nFlashLightsFailure\nFlowerSnake\nFootball\nFootballScrap\nForestGiant\nFragileEnemies\nFullAccess\nGarbageLid\nGiantShowdown\nGloomy\nGoldenBars\nGoldenFacility\nGrabbableLandmines\nGrabbableTurrets\nHeavyRain\nHell\nHerobrine\nHigherScrapValue\nHoardingBugs\nHolidaySeason\nHonk\nImmortalSnail\nInsideBees\nItemChargerFailure\nJester\nJetpackFailure\nKamikazieBugs\nLandmines\nLateShip\nLeaflessBrownTrees\nLeaflessTrees\nLeverFailure\nLittleGirl\nLizard\nLockers\nLocusts\nMantiToilSlayer\nMantitoil\nManualCameraFailure\nMasked\nMeteors\nMobileTurrets\nMoreExits\nMoreScrap\nNoBaboons\nNoBracken\nNoButlers\nNoCoilhead\nNoDogs\nNoFiend\nNoGhosts\nNoGiants\nNoHoardingBugs\nNoImmortalSnails\nNoJester\nNoLandmines\nNoLizards\nNoLockers\nNoMantiToilSlayer\nNoMantitoil\nNoMasks\nNoNutcracker\nNoOldBird\nNoPeepers\nNoShyGuy\nNoSlayers\nNoSlimes\nNoSnareFleas\nNoSpiders\nNoThumpers\nNoToilSlayer\nNoTurrets\nNoWorm\nNothing\nNutSlayer\nNutSlayersMore\nNutcracker\nOldBirds\nOutsideLandmines\nOutsideTurrets\nPeepers\nPickles\nPlasticCup\nPlentyOutsideScrap\nRaining\nRealityShift\nRollingGiants\nRoomba\nSafeOutside\nScarceOutsideScrap\nScrapGalore\nShipCoreFailure\nShipLightsFailure\nShipmentFees\nShockwaveDrones\nShrimp\nShyGuy\nSirenHead\nSlenderMan\nSlimes\nSmallDelivery\nSmallerMap\nSnareFleas\nSpiders\nSpikeTraps\nStrongEnemies\nSussyPaintings\nTakeyGokuBracken\nTargetingFailureEvent\nTeleporterFailure\nTerminalFailure\nTheFiend\nThumpers\nToilHead\nToilSlayer\nToiletPaper\nTrain\nTransmuteScrapBig\nTransmuteScrapSmall\nTrees\nTurrets\nTurretsEverywhere\nWalkers\nWalkieFailure\nWarzone\nWelcomeToTheFactory\nWorms\nZedDog");
+                }
+            }
+            catch (Exception e)
+            {
+                Log.LogWarning("Failed to create profile folder: " + e.Message);
+            }
+
             //Leftover from "Streamer Events" feature, non-functional
             /*   EnableStreamerEvents = extensiveSettingsConfig.Bind("Extra Options", "Enable Streamer events?", true, "Enables streamer specific events");*/
 
@@ -599,6 +650,7 @@ namespace BrutalCompanyMinus
                     eventDescriptions.Add(ListToDescriptions(toConfig.Bind(e.Name(), "Descriptions", StringsToList(e.Descriptions, "|"), "Seperated by |").Value));
                     eventColorHexes.Add(toConfig.Bind(e.Name(), "Color Hex", e.ColorHex));
                     eventTypes.Add(toConfig.Bind(e.Name(), "Event Type", e.Type));
+                    eventCategories.Add(toConfig.Bind(e.Name(), "Event Categories", e.Category, "Setting this chooses the categories the event belongs to."));
 
                     showTip.Add(toConfig.Bind(e.Name(), "Show Tip?", e.showTip, "Setting this to true will show tips."));
                     TipsTitles.Add(ListToDescriptions(toConfig.Bind(e.Name(), "Tip Titles", StringsToList(e.TipTitle, "|"), "Seperated by |").Value));
@@ -766,6 +818,7 @@ namespace BrutalCompanyMinus
                 EventManager.events[i].Descriptions = eventDescriptions[i];
                 EventManager.events[i].ColorHex = eventColorHexes[i].Value;
                 EventManager.events[i].Type = eventTypes[i].Value;
+                EventManager.events[i].Category = eventCategories[i].Value;
                 EventManager.events[i].ScaleList = eventScales[i];
                 EventManager.events[i].showTip = showTip[i].Value;
                 EventManager.events[i].isWarning = TipIsWarning[i].Value;
@@ -789,7 +842,7 @@ namespace BrutalCompanyMinus
             List<MEvent> newEvents = new List<MEvent>();
             foreach (MEvent e in EventManager.events)
             {
-                if (!e.Enabled)
+                if (!e.Enabled || isFiltered(e) || !isOnProfile(e))
                 {
                     EventManager.disabledEvents.Add(e);
                 }
@@ -823,7 +876,47 @@ namespace BrutalCompanyMinus
                             EventManager.allRemove.Add(e);
                             break;
                     }
-                }
+
+                    switch (e.Category)
+                    {
+                        case EventCategories.Modded:
+                            EventManager.categoryModded.Add(e);
+                            break;
+                        case EventCategories.Vanilla:
+                            EventManager.categoryVanilla.Add(e);
+                            break;
+                        case EventCategories.Custom:
+                            EventManager.categoryCustom.Add(e);
+                            break;
+                        case EventCategories.External:
+                            EventManager.categoryExternal.Add(e);
+                            break;
+                        case EventCategories.Neutral:
+                            EventManager.categoryNeutral.Add(e);
+                            break;
+                        case EventCategories.Gimmick:
+                            EventManager.categoryGimmick.Add(e);
+                            break;
+                        case EventCategories.Economy:
+                            EventManager.categoryEconomy.Add(e);
+                            break;
+                        case EventCategories.Enemy:
+                            EventManager.categoryEnemy.Add(e);
+                            break;
+                        case EventCategories.Scrap:
+                            EventManager.categoryScrap.Add(e);
+                            break;
+                        case EventCategories.Weather:
+                            EventManager.categoryWeather.Add(e);
+                            break;
+                        case EventCategories.Hazard:
+                            EventManager.categoryHazard.Add(e);
+                            break;
+                        case EventCategories.Misc:
+                            EventManager.categoryMisc.Add(e);
+                            break;
+                    }
+                 }
             }
             EventManager.events = newEvents;
 
@@ -855,6 +948,82 @@ namespace BrutalCompanyMinus
             //extensiveSettingsConfig.Save();
 
             Initalized = true;
+        }
+
+        /// <summary>
+        /// Checks if the event is on any profile list. If profiles are disabled, it will return false.
+        /// If the event is on any profile list, it will return true, otherwise it will return false.
+        /// </summary>
+        /// <param name="e"></param>
+        /// <returns></returns>
+        private static bool isOnProfile(MEvent e)
+        {
+            if (!Configuration.enableProfiles.Value) return true;
+
+            List<string> profileList = profileListsToCheck.Value.Trim().ToLower().Split(',').ToList();
+
+            foreach (string profileFile in System.IO.Directory.GetFiles(profileFolder))
+            {
+
+                if (profileFile.EndsWith(".txt") && profileList.Contains(Regex.Replace(profileFile, @"^.*[\\/]|\.txt$", "").ToLower().Trim()))
+                {
+                    List<string> profileContents = File.ReadAllLines(profileFile).Select(x => x.Trim().ToLower()).ToList();
+
+                    if (profileContents.Contains(e.Name().Trim().ToLower()) || e.Aliases.Any(x => profileContents.Equals(x.Trim().ToLower())))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Checks if the event is filtered out by the global event filter. 
+        /// If the global event filter is disabled, it will return false.
+        /// </summary>
+        /// <param name="e"></param>
+        /// <returns></returns>
+        private static bool isFiltered(MEvent e)
+        {
+            if (GlobalEventFilter == null) return false;
+
+            bool isAllOn = Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.All);
+            if (isAllOn) return false;
+
+            bool isFilteredByModded = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Modded);
+            bool isFilteredByVanilla = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Vanilla);
+            bool isFilteredByCustom = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Custom);
+            bool isFilteredByExternal = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.External);
+            bool isFilteredByNeutral = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Neutral);
+            bool isFilteredByGimmick = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Gimmick);
+            bool isFilteredByEconomy = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Economy);
+            bool isFilteredByEnemy = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Enemy);
+            bool isFilteredByScrap = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Scrap);
+            bool isFilteredByWeather = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Weather);
+            bool isFilteredByHazard = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Hazard);
+            bool isFilteredByMisc = !Configuration.GlobalEventFilter.Value.HasFlag(EventFilterTypes.Misc);
+
+            if (ExtraLogging.Value)
+            { 
+                Log.LogInfo($"Event: {e.Name()}, Category: {e.Category}, Filtered By Modded: {isFilteredByModded}, Filtered By Vanilla: {isFilteredByVanilla}, Filtered By Custom: {isFilteredByCustom}, Filtered By External: {isFilteredByExternal}, Filtered By Neutral: {isFilteredByNeutral}, Filtered By Gimmick: {isFilteredByGimmick}, Filtered By Economy: {isFilteredByEconomy}, Filtered By Enemy: {isFilteredByEnemy}, Filtered By Scrap: {isFilteredByScrap}, Filtered By Weather: {isFilteredByWeather}, Filtered By Hazard: {isFilteredByHazard}, Filtered By Misc: {isFilteredByMisc}");
+            }
+
+            if (e.Category.HasFlag(EventCategories.Modded) && isFilteredByModded) return true;
+            if (e.Category.HasFlag(EventCategories.Vanilla) && isFilteredByVanilla) return true;
+            if (e.Category.HasFlag(EventCategories.Custom) && isFilteredByCustom) return true;
+            if (e.Category.HasFlag(EventCategories.External) && isFilteredByExternal) return true;
+            if (e.Category.HasFlag(EventCategories.Neutral) && isFilteredByNeutral) return true;
+            if (e.Category.HasFlag(EventCategories.Gimmick) && isFilteredByGimmick) return true;
+            if (e.Category.HasFlag(EventCategories.Economy) && isFilteredByEconomy) return true;
+            if (e.Category.HasFlag(EventCategories.Enemy) && isFilteredByEnemy) return true;
+            if (e.Category.HasFlag(EventCategories.Scrap) && isFilteredByScrap) return true;
+            if (e.Category.HasFlag(EventCategories.Weather) && isFilteredByWeather) return true;
+            if (e.Category.HasFlag(EventCategories.Hazard) && isFilteredByHazard) return true;
+            if (e.Category.HasFlag(EventCategories.Misc) && isFilteredByMisc) return true;
+
+            return false;
         }
 
         private static void CreateAllEnemiesConfig()

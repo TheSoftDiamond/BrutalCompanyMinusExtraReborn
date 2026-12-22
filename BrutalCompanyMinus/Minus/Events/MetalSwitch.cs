@@ -29,6 +29,9 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Neutral;
 
             EventsToRemove = new List<string>() { nameof(IsMetal), nameof(NotMetal) };
+
+
+            Category = EventCategories.Scrap | EventCategories.Gimmick | EventCategories.Vanilla;
         }
 
         public override void Execute()

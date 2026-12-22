@@ -24,6 +24,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Inside is safe!", "It's unusally quiet inside", "You might find dust but that's it.", "You can hear your own footstep's echo as you walk inside." };
             ColorHex = "#00FF00";
             Type = EventType.VeryGood;
+            Category = EventCategories.Gimmick | EventCategories.Enemy | EventCategories.Vanilla;
         }
 
         //public override bool AddEventIfOnly() => !Compatibility.lethalEscapePresent;

@@ -24,6 +24,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FF0000";
             Type = EventType.Bad;
             Aliases = new List<string>() { "OutsideTurret" };
+            Category = EventCategories.Hazard | EventCategories.Gimmick | EventCategories.Vanilla;
+
 
             EventsToSpawnWith = new List<string>() { nameof(Trees) };
             EventsToRemove = new List<string>() { nameof(LeaflessBrownTrees), nameof(LeaflessTrees) };

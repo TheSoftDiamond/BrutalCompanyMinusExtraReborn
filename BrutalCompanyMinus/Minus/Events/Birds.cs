@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FFFFFF";
             Type = EventType.Neutral;
             Aliases = new List<string>() { "Bird" };
+            Category = EventCategories.Enemy | EventCategories.Neutral | EventCategories.Vanilla;
 
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 Assets.EnemyName.Manticoil,

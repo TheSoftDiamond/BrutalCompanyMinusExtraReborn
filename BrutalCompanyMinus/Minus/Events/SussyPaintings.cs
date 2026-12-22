@@ -25,6 +25,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Aliases = new List<string>() { "Paintings", "Painting" };
 
             EventsToRemove = new List<string>() { nameof(SID), nameof(RealityShift) };
+            Category = EventCategories.Scrap | EventCategories.Vanilla;
 
             scrapTransmutationEvent = new ScrapTransmutationEvent(
                 new Scale(0.5f, 0.008f, 0.5f, 0.9f),

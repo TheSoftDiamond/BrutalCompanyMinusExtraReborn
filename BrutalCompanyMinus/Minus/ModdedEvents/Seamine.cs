@@ -25,6 +25,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Imagine this with water", "Spongebob", "Ball with spikes", "It could go boom" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Modded | EventCategories.Hazard;
 
             isBetaEvent = true;
 

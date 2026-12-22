@@ -19,6 +19,8 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Radio system: OFFLINE", "Walkies are unusable" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
         }
 
         public override void Execute()

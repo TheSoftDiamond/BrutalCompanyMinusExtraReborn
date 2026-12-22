@@ -24,6 +24,8 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Bad;
             Aliases = new List<string>() { "Butler" };
 
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
+
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 Assets.EnemyName.Butler,
                 new Scale(10.0f, 0.4f, 10.0f, 50.0f),

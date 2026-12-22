@@ -25,7 +25,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FFFFFF";
             Type = EventType.Neutral;
             Aliases = new List<string>() { "LeaflessTree" };
-
+            Category = EventCategories.Neutral | EventCategories.Vanilla;
             EventsToRemove = new List<string>() { nameof(Trees), nameof(LeaflessBrownTrees) };
 
             ScaleList.Add(ScaleType.MinDensity, new Scale(0.018f, 0.0f, 0.018f, 0.018f));

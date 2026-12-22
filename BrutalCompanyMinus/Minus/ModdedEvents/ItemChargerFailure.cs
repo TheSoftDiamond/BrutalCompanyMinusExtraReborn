@@ -19,6 +19,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Charging station: OFFLINE", "Dont waste your batteries" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(FlashLightsFailure) };
         }

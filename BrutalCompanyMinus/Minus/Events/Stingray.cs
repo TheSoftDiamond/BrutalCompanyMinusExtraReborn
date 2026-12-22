@@ -25,6 +25,8 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Bad;
             isBetaEvent = true;
 
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
+
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 Assets.EnemyName.Stingray,
                 new Scale(7.0f, 1.0f, 7.0f, 12.0f),

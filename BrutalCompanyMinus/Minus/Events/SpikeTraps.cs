@@ -24,9 +24,12 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Bad;
             Aliases = new List<string>() { "Spiketrap" };
 
+            Category = EventCategories.Hazard | EventCategories.Vanilla;
+
             ScaleList.Add(ScaleType.MinAmount, new Scale(3.0f, 0.09f, 3.0f, 12.0f));
             ScaleList.Add(ScaleType.MaxAmount, new Scale(4.0f, 0.12f, 4.0f, 16.0f));
         }
+
 
         public override bool AddEventIfOnly() => RoundManager.Instance.currentLevel.spawnableMapObjects.ToList().Exists(x => x.prefabToSpawn.name == Assets.ObjectNameList[Assets.ObjectName.SpikeRoofTrap]);
 

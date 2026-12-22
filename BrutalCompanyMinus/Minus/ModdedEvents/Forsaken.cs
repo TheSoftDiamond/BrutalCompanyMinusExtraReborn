@@ -19,6 +19,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "You will return changed" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Modded | EventCategories.Weather;
 
             EventsToRemove = new List<string>() { nameof(Hallowed), nameof(Hurricane), nameof(SolarFlare), nameof(Windy), nameof(Gloomy), nameof(Raining), nameof(AllWeather), nameof(MajoraMoon) };
         }

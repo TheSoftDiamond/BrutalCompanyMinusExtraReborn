@@ -20,6 +20,7 @@ namespace BrutalCompanyMinus.Minus.Events
 
             EventsToRemove = new List<string>() { nameof(Hell), nameof(NoFiend) };
 
+            Category = EventCategories.Modded | EventCategories.Enemy;
             Weight = 1;
             Descriptions = new List<string>() { "No Fiends", "No jumpscares... I think", "No thing", "Flashing is allowed on this moon!!!" };
             ColorHex = "#008000";

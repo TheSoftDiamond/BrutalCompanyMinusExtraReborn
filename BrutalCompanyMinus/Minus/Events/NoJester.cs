@@ -25,6 +25,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Aliases = new List<string>() { "NoJesters" };
 
             EventsToRemove = new List<string>() { nameof(Jester), nameof(Hell) };
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
         }
 
         public override bool AddEventIfOnly() => Manager.SpawnExists(Assets.EnemyName.Jester);

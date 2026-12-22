@@ -34,6 +34,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#00FF00";
             Type = EventType.VeryGood;
 
+            Category = EventCategories.Gimmick | EventCategories.Hazard | EventCategories.Vanilla;
+
             EventsToRemove = new List<string>() { nameof(BerserkTurrets) };
         }
 

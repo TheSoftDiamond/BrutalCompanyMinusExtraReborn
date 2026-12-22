@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#000000";
             Type = EventType.VeryBad;
             isSpecialEvent = true;
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
         }
 
         public override void Execute()

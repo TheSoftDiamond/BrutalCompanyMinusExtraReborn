@@ -21,6 +21,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Good;
 
             EventsToRemove = new List<string>() { nameof(DoorFailure), nameof(ShipCoreFailure) };
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
         }
 
         public override bool AddEventIfOnly()

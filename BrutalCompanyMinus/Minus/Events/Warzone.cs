@@ -25,6 +25,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Landmines? Turrets? all of it", "DDay is here", "Enjoy getting bombarded" };
             ColorHex = "#800000";
             Type = EventType.VeryBad;
+            Category = EventCategories.Gimmick | EventCategories.Hazard | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(LeaflessBrownTrees), nameof(LeaflessTrees) };
             EventsToSpawnWith = new List<string>() { nameof(Turrets), nameof(Landmines), nameof(OutsideTurrets), nameof(OutsideLandmines), nameof(Trees) };

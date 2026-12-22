@@ -20,6 +20,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FF0000";
             Type = EventType.Bad;
 
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
+
             EventsToRemove = new List<string>() { nameof(TeleporterFailure), nameof(ShipCoreFailure) };
         }
 

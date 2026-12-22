@@ -22,6 +22,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "The Company is issuing a fine for disturbing the wildlife", "Pacifist Run", "You will literally pay for kills..." };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Economy | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(Bounty) };
 

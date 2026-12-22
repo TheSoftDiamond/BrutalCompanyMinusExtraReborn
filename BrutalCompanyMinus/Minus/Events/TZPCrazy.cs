@@ -28,6 +28,8 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#FFA500";
             Type = EventType.Bad;
             isSpecialEvent = true;
+
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
             Aliases = new List<string>() { "TZP" };
             ScaleList.Add(ScaleType.DrunknessMin, new Scale(0.00f, 0.0f, 0.0f, 0.0f));
             ScaleList.Add(ScaleType.DrunknessMax, new Scale(1.00f, 0.0f, 1.0f, 1.0f));

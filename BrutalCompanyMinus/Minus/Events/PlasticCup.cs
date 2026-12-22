@@ -25,6 +25,8 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Neutral;
             Aliases = new List<string>() { "Cups", "PlasticCups" };
 
+            Category = EventCategories.Scrap | EventCategories.Vanilla;
+
             scrapTransmutationEvent = new ScrapTransmutationEvent(
                 new Scale(0.5f, 0.008f, 0.5f, 0.9f),
                 new SpawnableItemWithRarity(Assets.GetItem("PlasticCup"), 95 )

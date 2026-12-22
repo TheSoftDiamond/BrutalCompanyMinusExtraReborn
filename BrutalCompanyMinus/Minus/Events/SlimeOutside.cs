@@ -32,6 +32,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Insane;
             isBetaEvent = true;
             isSpecialEvent = true;
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
 
             ScaleList.Add(ScaleType.Slipperyness, new Scale(2.0f, 0.0f, 2.0f, 2.0f));
         }

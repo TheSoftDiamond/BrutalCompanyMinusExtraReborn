@@ -26,6 +26,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Way behind schedule.", "Quitting Time!!", "We should probably leave!" };
             ColorHex = "#800000";
             Type = EventType.VeryBad;
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
 
             ScaleList.Add(ScaleType.TimeMin, new Scale(780f, 0f, 780f, 780f));
             ScaleList.Add(ScaleType.TimeMax, new Scale(860f, 0f, 860f, 860f));

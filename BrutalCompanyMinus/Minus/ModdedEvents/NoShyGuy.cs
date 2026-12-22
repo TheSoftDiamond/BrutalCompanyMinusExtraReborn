@@ -20,6 +20,7 @@ namespace BrutalCompanyMinus.Minus.Events
 
             EventsToRemove = new List<string>() { nameof(Hell), nameof(ShyGuy) };
 
+            Category = EventCategories.Modded | EventCategories.Enemy;
             Weight = 1;
             Descriptions = new List<string>() { "SCP-096 is contained.", "You can open your eyes" };
             ColorHex = "#008000";

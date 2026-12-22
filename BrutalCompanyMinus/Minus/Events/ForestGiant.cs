@@ -24,6 +24,8 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.VeryBad;
             Aliases = new List<string>() { "ForestGiants" };
 
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
+
             monstersToSpawn = new List<MonsterEvent>() { new MonsterEvent(
                 Assets.EnemyName.ForestKeeper,
                 new Scale(1.0f, 0.09f, 1.0f, 10.0f),

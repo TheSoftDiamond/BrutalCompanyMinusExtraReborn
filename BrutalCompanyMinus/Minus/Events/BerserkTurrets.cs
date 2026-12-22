@@ -29,6 +29,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#280000";
             Type = EventType.VeryBad;
             EventsToSpawnWith = new List<string>() { nameof(Turrets) };
+            Category = EventCategories.Gimmick | EventCategories.Hazard | EventCategories.Vanilla;
         }
 
         //public override bool AddEventIfOnly() => Assets.ReadSettingEarly(Paths.ConfigPath + "\\BrutalCompanyMinusExtraReborn\\CoreProperties.cfg", "Enable Special Events?");

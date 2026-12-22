@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "It's gloomy out here", "Misty", "Who turned on the fog machine?" };
             ColorHex = "#FFFFFF";
             Type = EventType.Neutral;
+            Category = EventCategories.Weather | EventCategories.Vanilla;
         }
 
         public override bool AddEventIfOnly()

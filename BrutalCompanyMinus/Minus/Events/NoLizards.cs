@@ -24,6 +24,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Remove;
             EventsToRemove = new List<string>() { nameof(Lizard) };
             Aliases = new List<string>() { "NoLizard" };
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
         }
 
         public override bool AddEventIfOnly() => Manager.SpawnExists(Assets.EnemyName.SporeLizard);

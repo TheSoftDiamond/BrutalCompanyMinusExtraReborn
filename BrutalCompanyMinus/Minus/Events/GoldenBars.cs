@@ -24,6 +24,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#00FF00";
             Type = EventType.VeryGood;
             Aliases = new List<string>() { "GoldenBar" };
+            Category = EventCategories.Scrap | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(RealityShift), nameof(SID) };
 

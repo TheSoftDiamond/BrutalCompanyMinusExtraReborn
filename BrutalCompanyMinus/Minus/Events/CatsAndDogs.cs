@@ -29,6 +29,7 @@ namespace BrutalCompanyMinus.Minus.Events
             ColorHex = "#000000";
             Type = EventType.VeryBad;
             isBetaEvent = true;
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
 
             EventsToSpawnWith = new List<string>() { nameof(Dogs), nameof(Puma) };
         }

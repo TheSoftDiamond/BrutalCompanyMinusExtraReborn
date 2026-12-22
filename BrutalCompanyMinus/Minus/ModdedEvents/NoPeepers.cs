@@ -21,6 +21,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Instance = this;
 
             EventsToRemove = new List<string>() { nameof(Hell), nameof(Peepers) };
+            Category = EventCategories.Modded | EventCategories.Enemy;
 
             Weight = 1;
             Descriptions = new List<string>() { "No weights", "The air feels light." };

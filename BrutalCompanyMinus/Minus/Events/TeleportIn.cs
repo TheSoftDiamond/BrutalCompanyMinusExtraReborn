@@ -32,6 +32,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Forced Entry", "Hope you find your way back...", "Hope you're not in a trapped room...", "Imagine getting stuck..." };
             ColorHex = "#800000";
             Type = EventType.VeryBad;
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
 
         }
 

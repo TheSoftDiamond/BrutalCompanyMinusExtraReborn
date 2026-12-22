@@ -19,6 +19,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Teleportation system: ERROR", "Teleporter malfunction" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+            Category = EventCategories.Gimmick | EventCategories.Vanilla;
 
             EventsToRemove = new List<string>() { nameof(TargetingFailureEvent) };
         }

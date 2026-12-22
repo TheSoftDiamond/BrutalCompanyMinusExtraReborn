@@ -22,6 +22,8 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Reality is not what it seems", "The scrap might turn into a landmine", "I hope you are ready to cry", "You might be lucky" };
             ColorHex = "#FF0000";
             Type = EventType.Bad;
+
+            Category = EventCategories.Scrap | EventCategories.Gimmick | EventCategories.Vanilla;
         }
 
         public override void Execute() => Net.Instance.SetEventActiveServerRPC(Name(), true);

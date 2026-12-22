@@ -23,6 +23,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Descriptions = new List<string>() { "Single Item Day", "Very Special Day" };
             ColorHex = "#00FFFF";
             Type = EventType.Rare;
+            Category = EventCategories.Scrap | EventCategories.Vanilla;
             isBetaEvent = true;
 
             ScaleList.Add(ScaleType.ScrapValue, new Scale(1.35f, 0.0115f, 1.35f, 2.5f));

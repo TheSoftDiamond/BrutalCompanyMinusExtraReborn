@@ -25,6 +25,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.Bad;
             Aliases = new List<string>() { "GrabbableTurret" };
 
+            Category = EventCategories.Scrap | EventCategories.Gimmick | EventCategories.Vanilla;
             ScaleList.Add(ScaleType.Rarity, new Scale(0.33f, 0.0066f, 0.33f, 1.0f));
             ScaleList.Add(ScaleType.MinAmount, new Scale(2.0f, 0.06f, 2.0f, 8.0f));
             ScaleList.Add(ScaleType.MaxAmount, new Scale(3.0f, 0.09f, 3.0f, 12.0f));

@@ -25,6 +25,7 @@ namespace BrutalCompanyMinus.Minus.Events
             Type = EventType.VeryBad;
             isSpecialEvent = true;
             isBetaEvent = false;
+            Category = EventCategories.Enemy | EventCategories.Vanilla;
         }
 
         public override void Execute()
