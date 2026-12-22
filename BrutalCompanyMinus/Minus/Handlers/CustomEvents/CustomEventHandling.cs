@@ -73,6 +73,7 @@ namespace BrutalCompanyMinus.Minus.Handlers.CustomEvents
         {
             public string Name;
             public MEvent.EventType Type;
+            public MEvent.EventCategories Categories;
             public int Weight;
             public string Color;
             public List<string> Descriptions;
