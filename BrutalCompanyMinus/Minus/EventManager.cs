@@ -309,6 +309,8 @@ namespace BrutalCompanyMinus.Minus
 
         public static List<MEvent> allVeryGood = new List<MEvent>(), allGood = new List<MEvent>(), allNeutral = new List<MEvent>(), allBad = new List<MEvent>(), allVeryBad = new List<MEvent>(), allRemove = new List<MEvent>(), allInsane = new List<MEvent>(), allRare = new List<MEvent>(), allSpecial = new List<MEvent>(), allBeta = new List<MEvent>();
 
+        public static List<MEvent> categoryNeutral = new List<MEvent>(), categoryEnemy = new List<MEvent>(), categoryScrap = new List<MEvent>(), categoryWeather = new List<MEvent>(), categoryHazard = new List<MEvent>(), categoryModded = new List<MEvent>(), categoryVanilla = new List<MEvent>(), categoryCustom = new List<MEvent>(), categoryGimmick = new List<MEvent>(), categoryExternal = new List<MEvent>(), categoryEconomy = new List<MEvent>(), categoryMisc = new List<MEvent>();
+
         public static List<MEvent> sideEvents = new List<MEvent>();
 
         public static List<MEvent> tipEventsToDo = new List<MEvent>();
