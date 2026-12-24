@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using BepInEx;
 using HarmonyLib;
@@ -233,6 +234,148 @@ namespace BrutalCompanyMinus.Minus.Handlers
                         if(!found)
                         {
                             Respond($"Failed to find event {arguments[0]} in events list.");
+                        }
+                    }
+                })
+            },
+            #endregion
+
+            #region MADD
+            new MCommand()
+            {
+                command = "MADD",
+                tag = "SERVER",
+                shortinfo = "Adds events to a profile list.",
+                info = "MADD\n   This adds events to a list, that can be used for profile creating.",
+                execute = new Action<string[]>((arguments) =>
+                {
+                    if(arguments.Length == 0)
+                    {
+
+                        string text = "You must specify an argument.";
+
+                        Respond(text);
+                    }
+                    else
+                    {
+                        if (arguments[0].IsNullOrWhiteSpace()) return;
+
+                        EventManager.eventsForProfile.Add(arguments[0].Trim());
+
+                        string text = $"Added {arguments[0]} to the list of events for the profile creator.";
+
+                        if (EventManager.eventsForProfile.Count > 0)
+                        {
+                            text += "\n\n[Currently Added Events]\n";
+
+                            foreach (string mEvent in EventManager.eventsForProfile)
+                            {
+                                text += $"{mEvent}\n";
+                            }
+                        }
+                        Respond(text);
+                    }
+                })
+            },
+            #endregion
+
+            #region MEVENTPROFILE
+            new MCommand()
+            {
+                command = "MEVENTP",
+                tag = "SERVER",
+                shortinfo = "Checks what list of events you have for the profile creator",
+                info = "MEVENTPROFILE\n   This shows a list of events you have in your list of events for the profile creator.",
+                execute = new Action<string[]>((arguments) =>
+                {
+                        if (EventManager.eventsForProfile.Count > 0)
+                        {
+                            string text = "[Currently Added Events]\n";
+
+                            foreach (string mEvent in EventManager.eventsForProfile)
+                            {
+                                text += $"{mEvent}\n";
+                            }
+
+                            Respond(text);
+                        }
+                        else
+                        {
+                            Respond("No events exist in the list as the list is empty.");
+                        }
+                })
+            },
+            #endregion
+
+            #region MEVENTPROFILE
+            new MCommand()
+            {
+                command = "MCLEARP",
+                tag = "SERVER",
+                shortinfo = "Clears list of events for the profile",
+                info = "MCLEARPROFILE\n   This clears the list of events in the profile creator profile.",
+                execute = new Action<string[]>((arguments) =>
+                {
+                        if (EventManager.eventsForProfile.Count > 0)
+                        {
+                            Respond("Profile creator event list has been cleared.");
+                            EventManager.eventsForProfile.Clear();
+                        }
+                        else
+                        {
+                            Respond("List of events for profile creator is already empty!");
+                        }
+                })
+            },
+            #endregion
+
+            #region MSAVE
+            new MCommand()
+            {
+                command = "MSAVE",
+                tag = "SERVER",
+                shortinfo = "Save events to a profile.",
+                info = "MSAVE\n   This saves the events to a file of your choosing in the events list.",
+                execute = new Action<string[]>((arguments) =>
+                {
+                    if(arguments.Length == 0)
+                    {
+                        string text = "You must specify a name";
+                        Respond(text);
+                    }
+                    else
+                    {
+                        if (arguments[0].IsNullOrWhiteSpace()) return;
+
+                        string fileName = arguments[0].Trim();
+
+                        string text = $"Added {arguments[0]} to the list of events for the profile creator.";
+
+                        if (EventManager.eventsForProfile.Count > 0)
+                        {
+                                string profileContent = string.Join(Environment.NewLine, EventManager.eventsForProfile);
+                                if (!System.IO.Directory.Exists(Configuration.profileFolder))
+                                {
+                                    System.IO.Directory.CreateDirectory(Configuration.profileFolder);
+                                }
+
+                                try
+                                {
+                                    File.WriteAllText(Path.Combine(Configuration.profileFolder, $"{fileName}.txt"), profileContent);
+                                    Respond($"Saved profile {fileName} with {EventManager.eventsForProfile.Count} events.");
+                                    profileContent = "";
+                                    EventManager.eventsForProfile.Clear();
+                                }
+                                catch (Exception e)
+                                {
+                                    Respond($"Failed to save profile {fileName}: {e.Message}");
+                                }
+
+                            
+                        }
+                        else
+                        {
+                            Respond("No events were added to the list as the list is empty.");
                         }
                     }
                 })
@@ -723,6 +866,52 @@ namespace BrutalCompanyMinus.Minus.Handlers
             },
             #endregion
 
+            #region MHazards
+
+            new MCommand()
+            {
+                command = "MHAZARDS",
+                tag = "SERVER",
+                shortinfo = "Displays all HAZARDS.",
+                info = "MHAZARDS\n   Will display the names of every Hazard grabbed by this mod.",
+                execute = new Action<string[]>((arguments) =>
+                {
+                    int i = 0;
+                    string text = "";
+                    foreach(SelectableLevel level in StartOfRound.Instance.levels)
+                    {
+                        foreach (SpawnableMapObject mapObj in level.spawnableMapObjects)
+                        {
+                            i++;
+                            if(i % 2 == 0)
+                            {
+                                text += $" {mapObj.prefabToSpawn.name}\n";
+                            } else
+                            {
+                                text += mapObj.prefabToSpawn.name.PadRight(23);
+                            }
+                        }
+                        text += "\n";
+
+                        foreach (SpawnableOutsideObjectWithRarity mapObj in level.spawnableOutsideObjects)
+                        {
+                            i++;
+                            if(i % 2 == 0)
+                            {
+                                text += $" {mapObj.spawnableObject.prefabToSpawn.name}\n";
+                            } else
+                            {
+                                text += mapObj.spawnableObject.prefabToSpawn.name.PadRight(23);
+                            }
+                        }
+                    }
+                    Respond(text);
+
+                })
+            },
+
+            #endregion
+
             #region Client Safe Commands
 
             #region MScan
@@ -769,52 +958,6 @@ namespace BrutalCompanyMinus.Minus.Handlers
                 })
             },
 
-
-            #endregion
-
-            #region MHazards
-
-            new MCommand()
-            {
-                command = "MHAZARDS",
-                tag = "SERVER",
-                shortinfo = "Displays all HAZARDS.",
-                info = "MHAZARDS\n   Will display the names of every Hazard grabbed by this mod.",
-                execute = new Action<string[]>((arguments) =>
-                {
-                    int i = 0;
-                    string text = "";
-                    foreach(SelectableLevel level in StartOfRound.Instance.levels)
-                    {
-                        foreach (SpawnableMapObject mapObj in level.spawnableMapObjects)
-                        {
-                            i++;
-                            if(i % 2 == 0)
-                            {
-                                text += $" {mapObj.prefabToSpawn.name}\n";
-                            } else
-                            {
-                                text += mapObj.prefabToSpawn.name.PadRight(23);
-                            }
-                        }
-                        text += "\n";
-
-                        foreach (SpawnableOutsideObjectWithRarity mapObj in level.spawnableOutsideObjects)
-                        {
-                            i++;
-                            if(i % 2 == 0)
-                            {
-                                text += $" {mapObj.spawnableObject.prefabToSpawn.name}\n";
-                            } else
-                            {
-                                text += mapObj.spawnableObject.prefabToSpawn.name.PadRight(23);
-                            }
-                        }
-                    }
-                    Respond(text);
-
-                })
-            },
 
             #endregion
 
