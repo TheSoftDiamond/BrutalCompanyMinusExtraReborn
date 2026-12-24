@@ -315,6 +315,8 @@ namespace BrutalCompanyMinus.Minus
 
         public static List<MEvent> tipEventsToDo = new List<MEvent>();
 
+        public static List<string> eventsForProfile = new List<string>();
+
         //public static List<CustomEvents> customEventsList = new List<CustomEvents>();
 
         public static List<string> currentEventDescriptions = new List<string>();
