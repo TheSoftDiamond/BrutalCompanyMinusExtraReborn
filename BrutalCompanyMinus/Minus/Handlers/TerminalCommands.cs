@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using BepInEx;
 using HarmonyLib;
 using Unity.Netcode;
@@ -349,8 +350,6 @@ namespace BrutalCompanyMinus.Minus.Handlers
 
                         string fileName = arguments[0].Trim();
 
-                        string text = $"Added {arguments[0]} to the list of events for the profile creator.";
-
                         if (EventManager.eventsForProfile.Count > 0)
                         {
                                 string profileContent = string.Join(Environment.NewLine, EventManager.eventsForProfile);
@@ -361,7 +360,8 @@ namespace BrutalCompanyMinus.Minus.Handlers
 
                                 try
                                 {
-                                    File.WriteAllText(Path.Combine(Configuration.profileFolder, $"{fileName}.txt"), profileContent);
+                                    string CorrectedfileName = Regex.Replace(fileName, @"[?:\/*""<>|]", "");
+                                    File.WriteAllText(Path.Combine(Configuration.profileFolder, $"{CorrectedfileName}.txt"), profileContent);
                                     Respond($"Saved profile {fileName} with {EventManager.eventsForProfile.Count} events.");
                                     profileContent = "";
                                     EventManager.eventsForProfile.Clear();
